@@ -1,0 +1,23 @@
+---
+- name: Update and upgrade Ubuntu servers
+  hosts: all
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Update apt package cache
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Upgrade all installed packages (dist-upgrade)
+      ansible.builtin.apt:
+        upgrade: dist
+
+    - name: Remove no longer required packages
+      ansible.builtin.apt:
+        autoremove: true
+
+    - name: Clean local repository of retrieved package files
+      ansible.builtin.apt:
+        autoclean: true
